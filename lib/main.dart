@@ -42,6 +42,7 @@ class _LiveChatPageState extends State<LiveChatPage> {
   String _customCss = '';
   double _zoomLevel = 1.0;
   bool _isLoading = false;
+  bool _isControlsExpanded = true;
   BgOption _bgOption = BgOption.dark;
 
   static const double _controlHeight = 38.0;
@@ -128,7 +129,7 @@ class _LiveChatPageState extends State<LiveChatPage> {
         if (existingStyle) existingStyle.remove();
         var style = document.createElement('style');
         style.id = 'interaction-override-css';
-        style.textContent = 'yt-live-chat-text-message-renderer, yt-live-chat-membership-item-renderer, yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, ytd-sponsorships-live-chat-gift-purchase-announcement-renderer, yt-live-chat-text-message-renderer *, yt-live-chat-membership-item-renderer *, yt-live-chat-paid-message-renderer *, yt-live-chat-paid-sticker-renderer * { pointer-events: none !important; cursor: default !important; user-select: none !important; -webkit-user-select: none !important; } #item-scroller.yt-live-chat-item-list-renderer, #items.yt-live-chat-item-list-renderer { pointer-events: auto !important; cursor: default !important; }';
+        style.textContent = 'yt-live-chat-text-message-renderer, yt-live-chat-membership-item-renderer, yt-live-chat-paid-message-renderer, yt-live-chat-paid-sticker-renderer, ytd-sponsorships-live-chat-gift-purchase-announcement-renderer, yt-live-chat-text-message-renderer *, yt-live-chat-membership-item-renderer *, yt-live-chat-paid-message-renderer *, yt-live-chat-paid-sticker-renderer * { pointer-events: none !important; cursor: grab !important; user-select: none !important; -webkit-user-select: none !important; } #item-scroller.yt-live-chat-item-list-renderer, #items.yt-live-chat-item-list-renderer { pointer-events: auto !important; cursor: grab !important; } #item-scroller.yt-live-chat-item-list-renderer:active, #items.yt-live-chat-item-list-renderer:active { cursor: grabbing !important; } html, body, yt-live-chat-renderer, yt-live-chat-app { cursor: grab !important; } html:active, body:active, yt-live-chat-renderer:active, yt-live-chat-app:active { cursor: grabbing !important; }';
         document.head.appendChild(style);
       })();
     ''');
@@ -136,9 +137,26 @@ class _LiveChatPageState extends State<LiveChatPage> {
 
   Future<void> _applyZoom() async {
     if (_webViewController == null) return;
+    // Scale the base font-size (user CSS sets * { font-size: 20px })
+    // and html font-size (which drives all rem units)
+    final baseFontSize = (20 * _zoomLevel).toStringAsFixed(1);
+    final htmlFontSize = (16 * _zoomLevel).toStringAsFixed(1);
+    final emojiSize = (1.5 * _zoomLevel).toStringAsFixed(2);
+    final lineHeight = (1.5 * _zoomLevel).toStringAsFixed(2);
     await _webViewController!.evaluateJavascript(source: '''
-      document.body.style.zoom = '${_zoomLevel.toStringAsFixed(2)}';
+      (function() {
+        var existingStyle = document.getElementById('zoom-override-css');
+        if (existingStyle) existingStyle.remove();
+        var style = document.createElement('style');
+        style.id = 'zoom-override-css';
+        style.textContent = 'html { font-size: ${htmlFontSize}px !important; } * { font-size: ${baseFontSize}px !important; line-height: ${lineHeight}rem !important; --yt-live-chat-emoji-size: ${emojiSize}rem !important; }';
+        document.head.appendChild(style);
+      })();
     ''');
+  }
+
+  void _refresh() {
+    _webViewController?.reload();
   }
 
   void _zoomIn() {
@@ -371,62 +389,143 @@ class _LiveChatPageState extends State<LiveChatPage> {
 
           // Floating controls
           Positioned(
-            top: 12,
-            right: 12,
+            bottom: MediaQuery.of(context).padding.bottom + 16,
+            right: MediaQuery.of(context).padding.right + 24,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // URL button
+                // Expand / Collapse toggle
                 _buildControlButton(
-                  icon: Icons.link_rounded,
-                  tooltip: 'Set Live Chat URL',
-                  onPressed: _showUrlDialog,
-                  accent: true,
+                  icon: _isControlsExpanded
+                      ? Icons.chevron_right_rounded
+                      : Icons.chevron_left_rounded,
+                  tooltip: _isControlsExpanded ? 'Collapse' : 'Expand',
+                  onPressed: () {
+                    setState(() {
+                      _isControlsExpanded = !_isControlsExpanded;
+                    });
+                  },
                 ),
-                const SizedBox(width: 6),
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 300),
+                  curve: Curves.easeInOutCubic,
+                  alignment: Alignment.centerRight,
+                  child: _isControlsExpanded
+                      ? Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const SizedBox(width: 6),
+                            
+                            // URL button
+                            _buildControlButton(
+                              icon: Icons.link_rounded,
+                              tooltip: 'Set Live Chat URL',
+                              onPressed: _showUrlDialog,
+                              accent: true,
+                            ),
+                            const SizedBox(width: 6),
 
-                // Zoom out
-                _buildControlButton(
-                  icon: Icons.remove_rounded,
-                  tooltip: 'Zoom Out',
-                  onPressed: _zoomOut,
+                            // Zoom out
+                            _buildControlButton(
+                              icon: Icons.remove_rounded,
+                              tooltip: 'Zoom Out',
+                              onPressed: _zoomOut,
+                            ),
+                            const SizedBox(width: 4),
+
+                            // Zoom percentage dropdown
+                            _buildZoomPopup(),
+                            const SizedBox(width: 4),
+
+                            // Zoom in
+                            _buildControlButton(
+                              icon: Icons.add_rounded,
+                              tooltip: 'Zoom In',
+                              onPressed: _zoomIn,
+                            ),
+                            const SizedBox(width: 6),
+
+                            // Refresh button
+                            _buildControlButton(
+                              icon: Icons.refresh_rounded,
+                              tooltip: 'Refresh',
+                              onPressed: _refresh,
+                            ),
+                            const SizedBox(width: 6),
+
+                            // Background color
+                            _buildBgPopup(),
+                          ],
+                        )
+                      : const SizedBox(width: 0),
                 ),
-                const SizedBox(width: 4),
-
-                // Zoom percentage
-                Container(
-                  height: _controlHeight,
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    '${(_zoomLevel * 100).round()}%',
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.7),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 4),
-
-                // Zoom in
-                _buildControlButton(
-                  icon: Icons.add_rounded,
-                  tooltip: 'Zoom In',
-                  onPressed: _zoomIn,
-                ),
-                const SizedBox(width: 6),
-
-                // Background color
-                _buildBgPopup(),
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildZoomPopup() {
+    const presets = [50, 75, 100, 125, 150, 175, 200];
+    return SizedBox(
+      height: _controlHeight,
+      child: Material(
+        color: const Color(0xFF1E1E2C), // 100% opacity
+        borderRadius: BorderRadius.circular(10),
+        child: PopupMenuButton<int>(
+          tooltip: 'Zoom Level',
+          color: const Color(0xFF2D2D3F),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          onSelected: (value) {
+            setState(() {
+              _zoomLevel = value / 100.0;
+            });
+            _applyZoom();
+          },
+          itemBuilder: (context) => presets.map((p) {
+            final isActive = (_zoomLevel * 100).round() == p;
+            return PopupMenuItem<int>(
+              value: p,
+              child: Row(
+                children: [
+                  Text(
+                    '$p%',
+                    style: TextStyle(
+                      color: isActive
+                          ? const Color(0xFF6C5CE7)
+                          : Colors.white,
+                      fontSize: 14,
+                      fontWeight:
+                          isActive ? FontWeight.w700 : FontWeight.w400,
+                    ),
+                  ),
+                  if (isActive) ...[
+                    const Spacer(),
+                    const Icon(Icons.check_rounded,
+                        color: Color(0xFF6C5CE7), size: 18),
+                  ],
+                ],
+              ),
+            );
+          }).toList(),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Center(
+              child: Text(
+                '${(_zoomLevel * 100).round()}%',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -442,8 +541,8 @@ class _LiveChatPageState extends State<LiveChatPage> {
       height: _controlHeight,
       child: Material(
         color: accent
-            ? const Color(0xFF6C5CE7).withValues(alpha: 0.25)
-            : Colors.black.withValues(alpha: 0.5),
+            ? const Color(0xFF6C5CE7)
+            : const Color(0xFF1E1E2C), // 100% opacity
         borderRadius: BorderRadius.circular(10),
         child: InkWell(
           borderRadius: BorderRadius.circular(10),
@@ -452,9 +551,7 @@ class _LiveChatPageState extends State<LiveChatPage> {
             message: tooltip,
             child: Icon(
               icon,
-              color: accent
-                  ? const Color(0xFF6C5CE7)
-                  : Colors.white.withValues(alpha: 0.7),
+              color: Colors.white,
               size: 20,
             ),
           ),
@@ -468,13 +565,13 @@ class _LiveChatPageState extends State<LiveChatPage> {
       width: _controlHeight,
       height: _controlHeight,
       child: Material(
-        color: Colors.black.withValues(alpha: 0.5),
+        color: const Color(0xFF1E1E2C), // 100% opacity
         borderRadius: BorderRadius.circular(10),
         child: PopupMenuButton<BgOption>(
           tooltip: 'Background Color',
-          icon: Icon(
+          icon: const Icon(
             Icons.palette_outlined,
-            color: Colors.white.withValues(alpha: 0.7),
+            color: Colors.white,
             size: 20,
           ),
           color: const Color(0xFF2D2D3F),
