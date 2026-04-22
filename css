@@ -1,0 +1,533 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&display=swap');
+
+* {
+    font-family: 'Nunito', sans-serif !important;
+    font-size: 20px !important;
+
+    /* Member */
+    --yt-live-chat-outline-member: #7c5506 !important;
+    --yt-live-chat-bgname-member: #d6af67 !important;
+    --yt-live-chat-bg-member: #d9cbb0 !important;
+    --yt-live-chat-member-name: #714c00 !important;
+    --yt-live-chat-text-member: #714c00 !important;
+
+    /* Moderator */
+    --yt-live-chat-outline-moderator: #1c44b7 !important;
+    --yt-live-chat-bgname-moderator: #728ddb !important;
+    --yt-live-chat-bg-moderator: #92a6e1 !important;
+    --yt-live-chat-moderator-name: #1c44b7 !important;
+    --yt-live-chat-text-moderator: #1c44b7 !important;
+
+    /* Owner */
+    --yt-live-chat-outline-owner: #FF7B00 !important;
+    --yt-live-chat-bgname-owner: #FFA652 !important;
+    --yt-live-chat-bg-owner: #ffdcb2 !important;
+    --yt-live-chat-owner-name: #27313c !important;
+    --yt-live-chat-text-owner: #e26d00 !important;
+
+    /* General */
+    --yt-live-chat-photo-outline: #27313c !important;
+    --yt-live-chat-nomal-color: #aaaaaa !important;
+    --yt-live-chat-bg-color: #d1d1d1 !important;
+    --yt-live-chat-name: #27313c !important;
+    --yt-live-chat-text-color: #27313c !important;
+
+    --yt-live-chat-shadow: #363636 !important;
+
+    --owner-decoration: url("data:image/svg+xml,%3Csvg height='31px' width='31px' version='1.1' id='Capa_1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'  viewBox='0 0 375.01 375.01' xml:space='preserve'%3E%3Cg%3E%3Cpath style='fill:%23EF8829%3B' d='M145.626 340.729c0 10.613 7.573 18.066 18.049 18.066h53.951v-156h-72V340.729z'/%3E%3Cpath style='fill:%23EF8829%3B' d='M233.626 358.714c7-2.753 13-9.766 13-17.985V202.795h-13V358.714z'/%3E%3Cg%3E%3Cpath style='fill:%2384BD93%3B' d='M207.781 39.552c0.01-0.004 0.019-0.008 0.029-0.011C207.8 39.544 207.79 39.548 207.781 39.552z'/%3E%3Cpath style='fill:%2384BD93%3B' d='M209.06 39.04c0.024-0.01 0.048-0.02 0.073-0.03C209.109 39.02 209.084 39.03 209.06 39.04z'/%3E%3Cpath style='fill:%2384BD93%3B' d='M210.285 38.518c0.078-0.034 0.153-0.067 0.23-0.101C210.438 38.45 210.362 38.484 210.285 38.518z'/%3E%3Cpath style='fill:%2384BD93%3B' d='M232.501 39.744c-0.132-0.167-0.26-0.34-0.398-0.497C232.24 39.404 232.369 39.577 232.501 39.744z'/%3E%3Cpath style='fill:%2384BD93%3B' d='M233.257 40.794c0.141 0.216 0.281 0.434 0.414 0.662C233.538 41.228 233.399 41.01 233.257 40.794z'/%3E%3Cpath style='fill:%2384BD93%3B' d='M234.319 42.685c0.108 0.222 0.224 0.431 0.326 0.663C234.543 43.116 234.427 42.907 234.319 42.685z'/%3E%3Cpath style='fill:%2384BD93%3B' d='M185.502 36.494c-2.682-2.089-5.449-4.954-8.275-8.838c-8.225-6.064-16.297-5.409-16.401-5.397c-0.235 0.023-0.123 0.033-0.358 0.033c-3.564 0-14.841 1.095-14.841 15.189v28.131c0 0.266-0.887 0.532-1.147 0.808c5.451-5.796 12.816-9.248 21.056-9.718c3.842-0.216 7.567 0.28 11.169 1.44c3.643-7.294 10.929-12.42 19.693-12.92c-0.493 0.029-1.002 0.075-1.486 0.133C191.892 43.461 188.727 40.627 185.502 36.494z'/%3E%3Cpath style='fill:%2384BD93%3B' d='M203.188 45.821c-0.042-0.01-0.085-0.015-0.127-0.024C203.103 45.806 203.146 45.81 203.188 45.821z'/%3E%3Cpath style='fill:%2384BD93%3B' d='M206.723 46.993c-0.207-0.086-0.413-0.172-0.622-0.252C206.309 46.82 206.516 46.907 206.723 46.993z'/%3E%3Cpath style='fill:%2384BD93%3B' d='M200.191 45.333c-0.253-0.026-0.504-0.05-0.758-0.068C199.686 45.283 199.938 45.307 200.191 45.333z'/%3E%3Cpath style='fill:%2384BD93%3B' d='M233.916 43.417c-2.786-1.008-5.893-1.132-10.071-0.325c-1.666 0.322-3.409 1.185-5.454 2.1c-2.523 1.126-5.52 2.501-9.038 3.122c-0.048-0.028-0.053-0.045-0.101-0.072c1.445 0.822 2.844 1.789 4.114 2.922c3.42 3.051 5.838 6.937 7.033 11.25c7.052 3.115 11.242 7.486 13.692 11.94c-0.282-0.513-0.587-1.024-0.917-1.532c0.492 0.344 0.204 0.697 0.655 1.055c0.886-0.848 1.796-1.69 1.796-2.483V57.361C235.626 51.841 235.51 47.062 233.916 43.417z'/%3E%3Cpath style='fill:%2384BD93%3B' d='M206.362 40.061c0.027-0.009 0.054-0.018 0.081-0.027C206.416 40.043 206.389 40.052 206.362 40.061z'/%3E%3Cpath style='fill:%2384BD93%3B' d='M203.441 39.795c0.003 0 0.005 0 0.008 0C203.447 39.795 203.444 39.795 203.441 39.795z'/%3E%3C/g%3E%3Cg%3E%3Cpath style='fill:%23CE593F%3B' d='M204.455 63.547c0.108 0.139 0.192 0.292 0.291 0.437C204.647 63.839 204.563 63.686 204.455 63.547z'/%3E%3Cpath style='fill:%23CE593F%3B' d='M205.283 64.864c0.095 0.187 0.173 0.382 0.254 0.576C205.456 65.246 205.38 65.051 205.283 64.864z'/%3E%3Cpath style='fill:%23CE593F%3B' d='M205.856 66.311c0.063 0.213 0.116 0.43 0.163 0.649C205.972 66.74 205.92 66.525 205.856 66.311z'/%3E%3Cpath style='fill:%23CE593F%3B' d='M154.988 89.177c-1.284-1.087-2.552-2.199-3.796-3.331C152.436 86.978 153.705 88.088 154.988 89.177z'/%3E%3Cpath style='fill:%23CE593F%3B' d='M212.224 75.344c-4.717-1.619-5.866-4.737-6.001-7.069c-0.017-0.309-0.091-0.603-0.14-0.904c-0.382-0.029-0.765-0.044-1.152-0.02c-4.642 0.264-8.171 4.119-8.033 8.773c0.087 2.921-1.528 5.627-4.139 6.939c-2.61 1.314-5.746 0.992-8.038-0.82c-3.062-2.422-6.891-3.621-10.782-3.411c-4.379 0.251-8.333 2.029-11.135 5.008c-2.219 2.361-3.528 5.347-3.835 8.573c-1.322-1.029-2.631-2.094-3.924-3.186c10.153 8.6 21.372 15.509 31.071 15.638c14.267-5.231 26.372-12.785 35.941-20.181C221.183 80.24 218.109 77.365 212.224 75.344z'/%3E%3C/g%3E%3Cg%3E%3Cpath style='fill:%23FDD44B%3B' d='M145.1 122.145c5.467-3.677 11.173-6.916 17.368-9.509c-5.637-3.15-11.139-7.317-17.201-12.508c0.001 0.001 0.359 0.002 0.359 0.003v21.978C145.626 122.121 145.118 122.133 145.1 122.145z'/%3E%3Cpath style='fill:%23FDD44B%3B' d='M140.549 125.034c0.234-0.175 0.483-0.338 0.719-0.512C141.032 124.696 140.783 124.859 140.549 125.034z'/%3E%3Cpath style='fill:%23FDD44B%3B' d='M136.67 128.083c0.222-0.184 0.46-0.357 0.684-0.54C137.131 127.726 136.892 127.899 136.67 128.083z'/%3E%3Cpath style='fill:%23FDD44B%3B' d='M133.026 131.264c0.208-0.191 0.435-0.374 0.646-0.565C133.461 130.889 133.234 131.072 133.026 131.264z'/%3E%3C/g%3E%3Cpath style='fill:%23FDD44B%3B' d='M145.626 162.605v11.19h101V97.401c-13 10.004-30.707 20.123-51.782 25.495C167.773 129.798 148.626 150.82 145.626 162.605z M180.634 155.638c-1.403 1.402-3.338 2.205-5.313 2.205c-1.973 0-3.919-0.803-5.311-2.205c-1.404-1.404-2.206-3.338-2.206-5.312c0-1.985 0.802-3.919 2.206-5.323c1.392-1.393 3.327-2.195 5.311-2.195c1.975 0 3.919 0.802 5.313 2.195c1.404 1.404 2.204 3.338 2.204 5.323C182.838 152.3 182.038 154.234 180.634 155.638z M218.149 123.584c1.403-1.393 3.338-2.195 5.322-2.195c1.974 0 3.908 0.801 5.311 2.195c1.404 1.403 2.206 3.338 2.206 5.323c0 1.975-0.802 3.908-2.206 5.312c-1.403 1.393-3.337 2.205-5.311 2.205c-1.984 0-3.919-0.813-5.322-2.205c-1.394-1.404-2.195-3.338-2.195-5.312C215.954 126.922 216.755 124.988 218.149 123.584z M201.662 147.399c1.392-1.404 3.337-2.205 5.311-2.205c1.985 0 3.919 0.801 5.313 2.205c1.403 1.403 2.204 3.338 2.204 5.321c0 1.974-0.801 3.909-2.204 5.312c-1.394 1.394-3.328 2.195-5.313 2.195c-1.975 0-3.919-0.802-5.311-2.195c-1.403-1.403-2.206-3.338-2.206-5.312C199.456 150.737 200.259 148.802 201.662 147.399z'/%3E%3Cpath style='fill:%233F2D20%3B' d='M223.472 121.39c-1.985 0-3.919 0.802-5.323 2.195c-1.394 1.404-2.195 3.338-2.195 5.323c0 1.974 0.801 3.908 2.195 5.312c1.404 1.393 3.338 2.205 5.323 2.205c1.974 0 3.908-0.812 5.311-2.205c1.403-1.404 2.206-3.338 2.206-5.312c0-1.985-0.803-3.919-2.206-5.323C227.38 122.191 225.446 121.39 223.472 121.39z'/%3E%3Cpath style='fill:%233F2D20%3B' d='M175.321 142.809c-1.984 0-3.919 0.802-5.311 2.195c-1.403 1.403-2.206 3.338-2.206 5.323c0 1.974 0.803 3.908 2.206 5.312c1.392 1.402 3.338 2.205 5.311 2.205c1.975 0 3.909-0.803 5.313-2.205c1.404-1.404 2.204-3.338 2.204-5.312c0-1.985-0.801-3.919-2.204-5.323C179.24 143.61 177.296 142.809 175.321 142.809z'/%3E%3Cpath style='fill:%233F2D20%3B' d='M206.973 145.194c-1.974 0-3.919 0.801-5.311 2.205c-1.403 1.403-2.206 3.338-2.206 5.322c0 1.974 0.803 3.909 2.206 5.312c1.392 1.394 3.337 2.195 5.311 2.195c1.985 0 3.919-0.801 5.313-2.195c1.403-1.403 2.204-3.338 2.204-5.312c0-1.984-0.801-3.919-2.204-5.322C210.892 145.995 208.958 145.194 206.973 145.194z'/%3E%3Cpath style='fill:%233F2D20%3B' d='M255.237 57.869c-1.01-0.334-2.05-0.421-3.064-0.324v-0.184c0-13.91-4.077-24.625-11.789-30.987c-4.618-3.809-12.89-7.814-26.079-5.263c-3.361 0.65-6.313 1.968-8.917 3.132c-6.639 2.964-9.123 4.072-16.064-5.507C175.469-0.389 156.069-0.146 152.801 0.037c-17.657 0.119-29.965 12.513-29.965 30.222V57.54c-1.012-0.097-2.049-0.011-3.057 0.321c-3.086 1.013-5.171 3.894-5.171 7.141v275.726c0 18.903 15.267 34.281 34.033 34.281h77.728c18.765 0 34.033-15.379 34.033-34.281V65.003C260.401 61.759 258.317 58.886 255.237 57.869z M245.367 340.729c0 8.219-5.122 15.232-12.294 17.985V189.126h12.294V340.729z M137.871 30.259c0-14.094 11.625-15.189 15.189-15.189c0.235 0 0.472-0.011 0.707-0.033c0.134-0.015 13.512-1.107 23.385 12.52c14.103 19.464 26.79 13.797 34.369 10.413c2.046-0.914 3.978-1.777 5.644-2.1c5.971-1.154 10.563-0.448 13.654 2.101c4.017 3.313 6.321 10.381 6.321 19.39v14.034c-0.941 0.946-1.971 1.942-3.042 2.96c-2.45-4.454-6.634-8.826-13.686-11.94c-1.195-4.314-3.601-8.199-7.021-11.25c-4.699-4.192-10.753-6.309-17.037-5.943c-8.764 0.5-16.093 5.626-19.736 12.92c-3.602-1.16-7.414-1.655-11.256-1.44c-8.239 0.471-15.779 3.922-21.23 9.718c-2.063 2.196-3.748 4.647-5.033 7.28c-0.416-0.457-0.826-0.911-1.227-1.362V30.259z M151.193 85.846c0.202-3.439 1.545-6.631 3.891-9.127c2.801-2.979 6.756-4.757 11.135-5.008c3.892-0.209 7.721 0.99 10.782 3.411c2.292 1.813 5.428 2.135 8.038 0.82c2.611-1.312 4.226-4.018 4.139-6.939c-0.138-4.654 3.392-8.509 8.033-8.773c2.28-0.137 4.469 0.634 6.171 2.153c1.702 1.519 2.712 3.61 2.841 5.891c0.135 2.331 1.284 5.45 6.001 7.069c5.884 2.021 8.959 4.897 9.832 9.339c-9.57 7.396-21.674 14.95-35.941 20.181C175.172 104.718 162.29 95.945 151.193 85.846z M138.532 94.584c8.266 7.84 16.178 13.851 23.699 18.053c-12.509 5.237-24.002 13.089-32.588 21.915V85.583C132.316 88.461 135.304 91.522 138.532 94.584z M129.643 162.605c2.143-11.785 21.991-32.806 49.063-39.708c30.494-7.774 53.301-25.485 66.661-38.404v89.599H129.643V162.605z M129.643 189.126h88.396v170.85h-69.398c-10.476 0-18.998-8.634-18.998-19.247V189.126z'/%3E%3C/g%3E%3C/svg%3E");
+
+}
+
+* {
+    min-width: 0 !important;
+    box-shadow: none !important;
+    line-height: 1.5rem !important;
+    --yt-live-chat-emoji-size: 1.5rem !important
+}
+
+yt-live-chat-renderer,
+yt-live-chat-text-message-renderer {
+    background: 0 0 !important
+}
+
+#item-scroller.yt-live-chat-item-list-renderer {
+    overflow: hidden !important
+}
+
+#action-panel.yt-live-chat-renderer,
+#lower-bumper,
+#menu,
+#overlay-image.yt-live-chat-paid-message-renderer,
+#panel-pages.yt-live-chat-renderer,
+#reaction-control-panel-overlay.yt-live-chat-renderer,
+#separator.yt-live-chat-renderer,
+#ticker.yt-live-chat-renderer,
+#before-content-buttons.yt-live-chat-text-message-renderer,
+yt-live-chat-banner-manager,
+yt-live-chat-header-renderer,
+yt-live-chat-server-error-message,
+yt-live-chat-text-message-renderer[is-deleted],
+yt-live-chat-viewer-engagement-message-renderer,
+ytd-sponsorships-live-chat-gift-redemption-announcement-renderer,
+yt-live-chat-mode-change-message-renderer {
+    display: none !important;
+    padding: 0 !important
+}
+
+yt-live-chat-text-message-renderer {
+    padding: 1rem 0 .5rem !important;
+    margin: .25rem 1rem !important
+}
+
+yt-live-chat-membership-item-renderer,
+yt-live-chat-paid-message-renderer,
+yt-live-chat-paid-sticker-renderer,
+ytd-sponsorships-live-chat-gift-purchase-announcement-renderer {
+    padding: 0 !important;
+    margin: .5rem 1rem !important
+}
+
+yt-live-chat-text-message-renderer #author-photo {
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 0 !important;
+    border: solid .09rem var(--yt-live-chat-photo-outline);
+    border-top-left-radius: 10px !important;
+    border-bottom-right-radius: 10px !important;
+    margin-top: 20px !important;
+    margin-right: 22px !important;
+    margin-left: 18px !important;
+    position: relative !important;
+    outline-offset: -0.5rem;
+    box-shadow: .08rem .08rem 5px var(--yt-live-chat-shadow) !important;
+}
+
+yt-live-chat-text-message-renderer[author-type=member] #author-photo {
+    border: solid .09rem var(--yt-live-chat-outline-member);
+}
+
+yt-live-chat-text-message-renderer[author-type=moderator] #author-photo {
+    border: solid .09rem var(--yt-live-chat-outline-moderator);
+}
+
+yt-live-chat-text-message-renderer[author-type=owner] #author-photo {
+    border: solid .09rem var(--yt-live-chat-outline-owner);
+}
+
+yt-live-chat-text-message-renderer #author-photo {
+    transform-origin: center;
+    transform: scale(2.2);
+    margin: 13px;
+    animation: photoAnim 1s ease-in-out;
+}
+
+@keyframes photoAnim {
+    0% {
+        opacity: 0%;
+        margin-top: 40px;
+        margin-bottom: -40px;
+    }
+
+    15% {
+        opacity: 100%;
+        margin-top: 13px;
+        margin-bottom: 13px;
+    }
+}
+
+yt-live-chat-author-chip[is-highlighted] #author-name.yt-live-chat-author-chip {
+    padding: 0 !important;
+    background: 0 0 !important;
+}
+
+yt-live-chat-text-message-renderer yt-live-chat-author-badge-renderer[type='moderator'].yt-live-chat-author-chip {
+    color: var(--yt-live-chat-moderator-name, #FFFFFF) !important;
+    /* font-size-adjust: 50px!important; */
+    position: relative !important;
+    bottom: 0.17rem !important;
+    left: 0.1rem !important;
+}
+
+yt-live-chat-text-message-renderer yt-live-chat-author-badge-renderer[type='verified'].yt-live-chat-author-chip {
+    color: var(--yt-live-chat-name, #FFFFFF) !important;
+    position: relative !important;
+    bottom: 0.17rem !important;
+    left: 0.1rem !important;
+}
+
+yt-live-chat-text-message-renderer yt-live-chat-author-badge-renderer.yt-live-chat-author-chip {
+    position: absolute !important;
+    left: -1.3rem !important;
+    bottom: 5px !important;
+}
+
+yt-live-chat-text-message-renderer img.yt-live-chat-author-badge-renderer {
+    scale: 2;
+    /* width:1rem!important; */
+    /* height:1rem!important; */
+    transform: rotate(-15deg);
+}
+
+/* yt-live-chat-text-message-renderer yt-live-chat-author-badge-renderer.yt-live-chat-author-chip { */
+/* position:relative!important; */
+/* bottom:0.18rem!important; */
+/* left:0.3rem!important; */
+/* } */
+
+/* yt-live-chat-text-message-renderer img.yt-live-chat-author-badge-renderer { */
+/* scale: 1.2; */
+/* } */
+
+yt-live-chat-author-chip.yt-live-chat-text-message-renderer {
+    z-index: 3;
+    overflow: visible !important;
+    display: flex !important;
+    justify-content: center !important;
+    position: absolute !important;
+    top: 0;
+    left: 4.5rem;
+    min-width: 3rem !important;
+    max-width: calc(100% - 5rem) !important;
+    padding: 0 .75rem !important;
+    border-radius: .65rem;
+    border: solid .18rem var(--yt-live-chat-text-color, #313131);
+    background: var(--yt-live-chat-nomal-color, #eee)
+}
+
+yt-live-chat-text-message-renderer[author-type=member] yt-live-chat-author-chip {
+    background-color: var(--yt-live-chat-bgname-member, #313131) !important;
+    border: solid .18rem var(--yt-live-chat-outline-member, #313131);
+    top: 0;
+    left: 4.5rem;
+}
+
+yt-live-chat-text-message-renderer[author-type=moderator] yt-live-chat-author-chip {
+    background-color: var(--yt-live-chat-bgname-moderator, #313131) !important;
+    border: solid .18rem var(--yt-live-chat-outline-moderator, #313131);
+    top: 0;
+    left: 4.5rem;
+}
+
+yt-live-chat-text-message-renderer[author-type=owner] yt-live-chat-author-chip {
+    background-color: var(--yt-live-chat-bgname-owner, #313131) !important;
+    border: solid .18rem var(--yt-live-chat-outline-owner, #313131);
+    top: 0;
+    left: 4.5rem;
+}
+
+#author-name.yt-live-chat-author-chip,
+yt-live-chat-author-chip #author-name.yt-live-chat-author-chip {
+    background-color: transparent !important;
+    color: var(--yt-live-chat-text-color, #313131) !important;
+}
+
+#author-name-chip {
+    text-align: center !important
+}
+
+#author-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: .rem !important;
+    color: var(--yt-live-chat-name, #ffffff) !important;
+    font-weight: bold !important;
+}
+
+yt-live-chat-text-message-renderer[author-type=member] #author-name {
+    color: var(--yt-live-chat-member-name) !important;
+}
+
+yt-live-chat-text-message-renderer[author-type=moderator] #author-name {
+    color: var(--yt-live-chat-moderator-name) !important;
+}
+
+yt-live-chat-text-message-renderer[author-type=owner] #author-name {
+    color: var(--yt-live-chat-owner-name) !important;
+}
+
+yt-live-chat-text-message-renderer #content {
+    display: flex !important;
+    padding: 0.9em 2em !important;
+    margin-right: .35rem !important;
+    border-top-right-radius: 30px !important;
+    border-bottom-left-radius: 30px !important;
+    background: var(--yt-live-chat-bg-color, #fff) !important;
+    border: solid .18rem var(--yt-live-chat-text-color, #313131);
+    outline: dashed .15rem var(--yt-live-chat-text-color, #313131);
+    outline-offset: -0.5rem;
+    box-shadow: .2rem .2rem 7px var(--yt-live-chat-shadow) !important;
+}
+
+yt-live-chat-text-message-renderer[author-type=member] #content {
+    background: var(--yt-live-chat-bg-member, #fff) !important;
+    border: solid .18rem var(--yt-live-chat-outline-member, #313131);
+    outline: dashed .15rem var(--yt-live-chat-outline-member, #313131);
+}
+
+yt-live-chat-text-message-renderer[author-type=moderator] #content {
+    background: var(--yt-live-chat-bg-moderator, #fff) !important;
+    border: solid .18rem var(--yt-live-chat-outline-moderator, #313131);
+    outline: dashed .15rem var(--yt-live-chat-outline-moderator, #313131);
+}
+
+yt-live-chat-text-message-renderer[author-type=owner] #content {
+    background: var(--yt-live-chat-bg-owner, #fff) !important;
+    border: solid .18rem var(--yt-live-chat-outline-owner, #313131);
+    outline: dashed .15rem var(--yt-live-chat-outline-owner, #313131);
+}
+
+/* yt-live-chat-text-message-renderer #content::after { */
+/* content: ''; */
+/* top: 0px; */
+/* position: absolute; */
+/* z-index: 99; */
+/* transform: rotate(-25deg); */
+/* } */
+
+/* yt-live-chat-text-message-renderer[author-type=owner] #content::after { */
+/* width: 35px; */
+/* height: 35px; */
+/* left: 55px; */
+/* background: var(--owner-decoration); */
+/* background-size: contain; */
+/* background-repeat: no-repeat; */
+/* background-position: center; */
+/* } */
+
+/* yt-live-chat-text-message-renderer[author-type=member] #content::after { */
+/* width: 35px; */
+/* height: 35px; */
+/* left: 55px; */
+/* background: var(--owner-decoration); */
+/* background-size: contain; */
+/* background-repeat: no-repeat; */
+/* background-position: center; */
+/* } */
+
+/* yt-live-chat-text-message-renderer[author-type=moderator] #content::after { */
+/* background: none; */
+/* } */
+
+yt-live-chat-text-message-renderer #message {
+    color: var(--yt-live-chat-text-color, #313131) !important;
+    font-weight: bold !important;
+}
+
+yt-live-chat-text-message-renderer[author-type=member] #message {
+    color: var(--yt-live-chat-text-member, #313131) !important;
+    font-weight: bold !important;
+}
+
+yt-live-chat-text-message-renderer[author-type=moderator] #message {
+    color: var(--yt-live-chat-text-moderator, #313131) !important;
+    font-weight: bold !important;
+}
+
+yt-live-chat-text-message-renderer[author-type=owner] #message {
+    color: var(--yt-live-chat-text-owner, #313131) !important;
+    font-weight: bold !important;
+}
+
+#card.yt-live-chat-membership-item-renderer,
+#card.yt-live-chat-paid-message-renderer,
+#card.yt-live-chat-paid-sticker-renderer,
+ytd-sponsorships-live-chat-header-renderer {
+    overflow: hidden !important;
+    display: flex !important;
+    border-radius: 1.25rem !important;
+    border: solid .18rem var(--yt-live-chat-outline-owner) !important;
+    line-height: 0 !important
+}
+
+#card.yt-live-chat-paid-message-renderer {
+    background-color: var(--yt-live-chat-bgname-owner, #125aac)
+}
+
+#card.yt-live-chat-paid-sticker-renderer {
+    padding: 0 !important;
+    flex-direction: column !important;
+    background-image: repeating-linear-gradient(135deg, transparent, transparent 15px, rgba(255, 255, 255, .15) 15px, rgba(255, 255, 255, .12) 30px)
+}
+
+#card.yt-live-chat-membership-item-renderer,
+ytd-sponsorships-live-chat-header-renderer {
+    background-color: var(--yt-live-chat-bgname-owner);
+    color: var(--yt-live-chat-bg-owner, #fff) !important
+}
+
+#header.yt-live-chat-membership-item-renderer,
+#header.yt-live-chat-paid-message-renderer,
+#header.ytd-sponsorships-live-chat-header-renderer {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    background-image: repeating-linear-gradient(135deg, transparent, transparent 15px, rgba(255, 255, 255, .15) 15px, rgba(255, 255, 255, .12) 30px);
+    background-size: auto
+}
+
+#author-info.yt-live-chat-paid-sticker-renderer,
+#header.yt-live-chat-membership-item-renderer,
+#header.yt-live-chat-paid-message-renderer {
+    padding: .5rem !important
+}
+
+#content.yt-live-chat-membership-item-renderer,
+#content.yt-live-chat-paid-message-renderer {
+    margin: 0 !important;
+    padding: 1rem 2rem !important;
+    border-radius: 0 !important;
+    border-top: dashed .18rem var(--yt-live-chat-outline-owner, #313131);
+    background-color: rgba(255, 255, 255, .12) !important;
+    color: #fff !important;
+    text-align: center !important
+}
+
+#content.ytd-sponsorships-live-chat-header-renderer,
+#header-content-primary-column.yt-live-chat-paid-message-renderer,
+#purchase-amount-column.yt-live-chat-paid-message-renderer,
+yt-live-chat-membership-item-renderer[show-only-header] #content.yt-live-chat-membership-item-renderer,
+yt-live-chat-paid-message-renderer[show-only-header] #content.yt-live-chat-paid-message-renderer {
+    padding: 0 !important
+}
+
+#single-line.yt-live-chat-paid-message-renderer {
+    display: flex !important;
+    flex-direction: column !important
+}
+
+#author-info.yt-live-chat-paid-sticker-renderer,
+#header-content-primary-column,
+#price-column.yt-live-chat-paid-sticker-renderer {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important
+}
+
+#purchase-amount-chip.yt-live-chat-paid-sticker-renderer,
+#purchase-amount-column.yt-live-chat-paid-message-renderer {
+    justify-content: center !important;
+    color: var(--yt-live-chat-text-color) !important;
+}
+
+#author-name-chip.yt-live-chat-paid-sticker-renderer,
+#currency-img.yt-live-chat-paid-message-renderer,
+#purchase-amount-chip.yt-live-chat-paid-sticker-renderer {
+    margin: 0 !important;
+    padding: 0 !important
+}
+
+#author-info.yt-live-chat-paid-sticker-renderer {
+    max-height: none !important
+}
+
+#sticker-container.yt-live-chat-paid-sticker-renderer {
+    width: 100% !important;
+    border-top: dashed .18rem var(--yt-live-chat-outline-owner, #313131);
+    justify-content: center !important
+}
+
+#header-content.yt-live-chat-membership-item-renderer {
+    justify-content: center !important;
+    text-align: center !important
+}
+
+#header-subtext.yt-live-chat-membership-item-renderer {
+    color: var(--yt-live-chat-text-color) !important
+}
+
+#header.ytd-sponsorships-live-chat-header-renderer {
+    padding: 1rem !important;
+    width: 100% !important;
+    align-items: center !important
+}
+
+yt-live-chat-author-chip.ytd-sponsorships-live-chat-header-renderer {
+    margin-bottom: 1rem !important
+}
+
+#content.ytd-sponsorships-live-chat-header-renderer {
+    margin-right: 6rem !important
+}
+
+#header.ytd-sponsorships-live-chat-header-renderer::after {
+    position: absolute;
+    content: '';
+    right: 1rem;
+    width: 5rem;
+    height: 5rem;
+    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJiIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZGVmcz48c3R5bGU+LmR7ZmlsbDpub25lO30uZCwuZXtzdHJva2Utd2lkdGg6MHB4O30uZXtmaWxsOiNmZmY7fTwvc3R5bGU+PC9kZWZzPjxnIGlkPSJjIj48cGF0aCBjbGFzcz0iZSIgZD0ibTEwOS45MSwxMjYuODNsMzUuMTgtOS40MywxMi44MSw0Ny44MWMuNjQsMi40LS43OCw0Ljg3LTMuMTgsNS41MWwtNDkuOTksMTMuMzktOC44NC0zM2M5LjIyLTQuMzksMTQuODMtMTQuMTEsMTQuMDItMjQuMjlabS00Ny4wMSwxMi42bC0zNS4xOCw5LjQzLDEyLjgxLDQ3LjgxYy42NCwyLjQsMy4xMSwzLjgzLDUuNTEsMy4xOGw0OS45OS0xMy4zOS04Ljg0LTMzYy0xMC4xOC44MS0xOS45LTQuOC0yNC4yOS0xNC4wMlptODUuMjEtMzYuODFsLTQuNjYtMTcuMzljLS42NC0yLjQtMy4xMS0zLjgzLTUuNTEtMy4xOGwtNTYuNTEsMTUuMTQsMS44Niw2LjkyYzEwLjE4LS44MSwxOS45LDQuOCwyNC4yOSwxNC4wMmwzNy4zNS0xMC4wMWMyLjQtLjY0LDMuODMtMy4xMSwzLjE4LTUuNTFabS04Ny41NCwyOC4xMWMtLjgxLTEwLjE4LDQuOC0xOS45LDE0LjAyLTI0LjI5bC0xLjg2LTYuOTItNTYuNTEsMTUuMTRjLTIuNC42NC0zLjgzLDMuMTEtMy4xOCw1LjUxbDQuNjYsMTcuMzljLjY0LDIuNCwzLjExLDMuODMsNS41MSwzLjE4bDM3LjM1LTEwLjAxWm00NC4yMy03LjE5YzIuODksMTAuOC0zLjUyLDIxLjkxLTE0LjMyLDI0LjgtMTAuOCwyLjg5LTIxLjkxLTMuNTItMjQuOC0xNC4zMi0yLjg5LTEwLjgsMy41Mi0yMS45MSwxNC4zMi0yNC44czIxLjkxLDMuNTIsMjQuOCwxNC4zMlptLTcuNDgsMTIuNDNsLTIuNi01LjY0Yy0uMzEtLjY3LS4yNy0xLjQ1LjExLTIuMDlsMy4xNy01LjM0Yy45NS0xLjYtLjM1LTMuNi0yLjItMy4zOGwtNi4xNy43M2MtLjc0LjA5LTEuNDctLjE5LTEuOTUtLjc1bC00LjEtNC42N2MtMS4yMy0xLjQtMy41My0uNzgtMy45LDEuMDRsLTEuMjEsNi4wOWMtLjE0LjczLS42NCwxLjMzLTEuMzIsMS42M2wtNS43MSwyLjQ1Yy0xLjcxLjc0LTEuODQsMy4xMi0uMjEsNC4wM2w1LjQyLDMuMDRjLjY1LjM2LDEuMDcsMS4wMiwxLjE0LDEuNzZsLjU3LDYuMTljLjE3LDEuODYsMi40LDIuNzEsMy43NywxLjQ1bDQuNTYtNC4yMWMuNTQtLjUsMS4zLS43MSwyLjAyLS41NGw2LjA2LDEuMzdjMS44Mi40MSwzLjMyLTEuNDQsMi41NC0zLjE0Wm02LjctNDkuNDlsMTYuNzYtMTYuNzZjLjk5LS45OSwxLjQ2LTIuMzgsMS4yOC0zLjc3cy0xLTIuNjEtMi4yMS0zLjMxbC0yMC4xNy0xMS42NWMtMS4yMS0uNy0yLjY4LS44LTMuOTctLjI2LTEuMjkuNTQtMi4yNiwxLjY0LTIuNjIsMi45OWwtMTAuMywzOC40NSwyMS4yNC01LjY5Wm0tNzkuMDksOC45MmwyMi45LDYuMTQsMjEuMjQtNS42OS0yOC4xNS0yOC4xNWMtLjk5LS45OS0yLjM4LTEuNDYtMy43Ny0xLjI4LTEuMzkuMTgtMi42MSwxLTMuMzEsMi4yMWwtMTEuNjUsMjAuMTdjLS43LDEuMjEtLjgsMi42OC0uMjYsMy45N3MxLjY0LDIuMjYsMi45OSwyLjYyWiIvPjxwYXRoIGNsYXNzPSJlIiBkPSJtMTg2LjU1LDgyLjU2bC4wMy02LjljMC0uODIuNDEtMS41OSwxLjA5LTIuMDVsNS43LTMuODljMS43MS0xLjE3LDEuMzQtMy43OS0uNjItNC40NGwtNi41NS0yLjE2Yy0uNzgtLjI2LTEuMzktLjg4LTEuNjItMS42N2wtMS45My02LjYzYy0uNTgtMS45OS0zLjE5LTIuNDUtNC40Mi0uNzhsLTQuMDgsNS41NmMtLjQ5LjY2LTEuMjcsMS4wNC0yLjA5LDEuMDJsLTYuOS0uMjFjLTIuMDctLjA2LTMuMzIsMi4yOC0yLjEsMy45Nmw0LjAzLDUuNmMuNDguNjcuNiwxLjUzLjMyLDIuM2wtMi4zMyw2LjVjLS43LDEuOTUsMS4xNCwzLjg2LDMuMTEsMy4yM2w2LjU3LTIuMWMuNzgtLjI1LDEuNjQtLjEsMi4yOS40bDUuNDYsNC4yMmMxLjY0LDEuMjcsNC4wMi4xMSw0LjAzLTEuOTdaIi8+PHBhdGggY2xhc3M9ImUiIGQ9Im0xNDYuNzUsMjMuMDNsLTIuODctMy40NWMtLjM0LS40MS0uNDYtLjk2LS4zMS0xLjQ4bDEuMjItNC4zMmMuMzctMS4zLS45MS0yLjQ1LTIuMTctMS45NWwtNC4xNywxLjY2Yy0uNS4yLTEuMDYuMTQtMS41LS4xNmwtMy43My0yLjQ5Yy0xLjEyLS43NS0yLjYxLjExLTIuNTIsMS40NmwuMjksNC40OGMuMDMuNTMtLjIsMS4wNS0uNjIsMS4zOGwtMy41MiwyLjc4Yy0xLjA2LjgzLS43LDIuNTIuNjEsMi44NWw0LjM1LDEuMTFjLjUyLjEzLjk0LjUxLDEuMTIsMS4wMWwxLjU1LDQuMjFjLjQ3LDEuMjYsMi4xOCwxLjQ0LDIuOS4zbDIuMzktMy43OWMuMjktLjQ1Ljc4LS43NCwxLjMxLS43Nmw0LjQ4LS4xOGMxLjM1LS4wNSwyLjA1LTEuNjMsMS4xOS0yLjY2WiIvPjxyZWN0IGNsYXNzPSJkIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIvPjwvZz48L3N2Zz4=');
+    background-size: 5rem;
+    background-position: right;
+    background-repeat: no-repeat
+}
+
+@media (max-width:500px) {
+    #header.ytd-sponsorships-live-chat-header-renderer::after {
+        display: none !important
+    }
+
+    #content.ytd-sponsorships-live-chat-header-renderer {
+        margin-right: auto !important
+    }
+}
+
+yt-live-chat-membership-item-renderer,
+yt-live-chat-paid-message-renderer,
+yt-live-chat-paid-sticker-renderer,
+yt-live-chat-text-message-renderer,
+ytd-sponsorships-live-chat-gift-purchase-announcement-renderer {
+    animation: .35s ease-in-out forwards popup;
+    transform-origin: left
+}
+
+@keyframes popup {
+    0% {
+        transform: translateY(70px) scale(.7)
+    }
+
+    80% {
+        transform: translateY(-5px) scale(1.05)
+    }
+
+    100% {
+        transform: translateY(0) scale(1)
+    }
+}
+
+@keyframes pounding {
+    0% {
+        transform: translateY(-.75rem);
+        animation-timing-function: ease-in
+    }
+
+    40% {
+        transform: translateY(-.5rem);
+        animation-timing-function: ease-in
+    }
+
+    65% {
+        transform: translateY(-.25rem);
+        animation-timing-function: ease-in
+    }
+
+    82% {
+        transform: translateY(-.15rem);
+        animation-timing-function: ease-in
+    }
+
+    93% {
+        transform: translateY(-.1rem);
+        animation-timing-function: ease-in
+    }
+
+    100%,
+    25%,
+    55%,
+    75%,
+    87% {
+        transform: translateY(0);
+        animation-timing-function: ease-out
+    }
+}
